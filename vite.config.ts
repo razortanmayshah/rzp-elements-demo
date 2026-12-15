@@ -15,6 +15,6 @@ function localApi(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  Object.assign(process.env, loadEnv(mode, process.cwd(), 'RZP_'));
+  Object.assign(process.env, loadEnv(mode, process.cwd(), ['RZP_', 'VITE_']));
   return { plugins: [react(), localApi()] };
 });

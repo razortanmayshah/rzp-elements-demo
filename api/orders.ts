@@ -11,7 +11,7 @@ export default function handler(request: IncomingMessage, response: ServerRespon
     reply(405, { error: 'POST only' });
     return;
   }
-  createOrder({ keyId: process.env.RZP_KEY_ID, keySecret: process.env.RZP_KEY_SECRET })
+  createOrder({ keyId: process.env.VITE_RZP_KEY_ID, keySecret: process.env.RZP_KEY_SECRET })
     .then(({ status, body }) => reply(status, body))
     .catch(() => reply(500, { error: 'failed' }));
 }
