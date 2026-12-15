@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { verifyPayment } from '../server/razorpay';
+import { verifyPayment } from '../server/razorpay.js';
 
 export default function handler(request: IncomingMessage, response: ServerResponse) {
   const reply = (status: number, body: unknown) => {
