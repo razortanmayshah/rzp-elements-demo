@@ -12,61 +12,36 @@ const FIELD_GREY = '#F4F4F4';
 const TEXT_DARK = '#1F1F1F';
 const ERROR_RED = '#C53030';
 
-/** The card form's look: grey filled fields with a label floating inside. */
+/**
+ * The card form's look: Razorpay's Standard template, with only what this
+ * merchant changes on top (their colours, corners, and a label floating
+ * inside the field). Everything not set here stays Standard.
+ */
 const CARD_LOOK: CardLook = {
   theme: {
-    font: { size: 16, weight: 400, color: TEXT_DARK, line_height: 24 },
+    template: 'Standard',
     color: { background: FIELD_GREY, fill: ORANGE },
-    border: { color: FIELD_GREY, width: 1, radius: 8 },
-    size: { height: 56, float_height: 56 },
-    spacing: { padding: { x: 16, y: 8 } },
+    border: { color: FIELD_GREY, radius: 8 },
+    font: { color: TEXT_DARK },
     parts: {
-      label: { font: { size: 12, color: '#4A4A4A' } },
-      placeholder: { font: { color: '#8A8A8A' } },
-      message: {
-        font: { size: 14, color: ERROR_RED },
-        spacing: { gap: 6 },
-        icon: { size: 14 },
-      },
-      icon: { color: '#8A8A8A', size: 20 },
-      control: {
-        size: 20,
-        color: { background: '#FFFFFF', fill: ORANGE },
-        border: { color: ORANGE, width: 1.5, radius: 4 },
-      },
+      message: { font: { color: ERROR_RED } },
+      control: { border: { color: ORANGE } },
     },
     states: {
       focus: { border: { color: ORANGE } },
       error: { border: { color: ERROR_RED } },
-      checked: { color: { fill: ORANGE } },
     },
   },
   components: {
-    textField: {
-      layout: {
-        variant: 'boxed',
-        placement: { label: 'floating', icon: 'right', message: 'below' },
-        message_icon: true,
-      },
-    },
-    checkbox: {
-      theme: { parts: { label: { font: { size: 16, color: TEXT_DARK } } } },
-    },
-    form: { layout: { gap: { row: 16, column: 16 } } },
+    textField: { layout: { placement: { label: 'floating' } } },
   },
   payment: {
     card: {
       fields: {
-        number: {
-          props: {
-            label: 'Card Number',
-            placeholder: '',
-            icon: 'network',
-          },
-        },
-        expiry: { props: { label: 'Expiry Date (MM/YY)', placeholder: '' } },
-        cvv: { props: { label: 'CVV', placeholder: '', icon: 'info' } },
-        name: { props: { label: 'Name on Card', placeholder: '' } },
+        number: { props: { placeholder: '' } },
+        expiry: { props: { placeholder: '' } },
+        cvv: { props: { placeholder: '' } },
+        name: { props: { placeholder: '' } },
         save_card: { props: { label: 'Save this card as per RBI guidelines' } },
       },
     },
