@@ -17,8 +17,7 @@ Environment variables (see `.env.example`):
 
 | Name | Used by |
 |---|---|
-| `VITE_RZP_KEY_ID` | The page (key id Razorpay Elements is configured with) |
-| `RZP_KEY_ID` | `api/*` (server only) |
+| `VITE_RZP_KEY_ID` | The key id: the page configures Razorpay Elements with it, and `api/orders` creates orders with it |
 | `RZP_KEY_SECRET` | `api/*` (server only) |
 
 ## Deploy to Vercel
